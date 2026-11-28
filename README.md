@@ -72,6 +72,14 @@ The upper bounds are routine coherent uses of the sister project's word cancella
 
 This triple witness requires coherence between total photon numbers: its two parity fields become identical after total-number dephasing. The pair's dark-count witness survives that dephasing. The theorem counts supplied reflection primitives, not an intrinsic Lindblad rank, and proves no fixed-dimension linear law. The two-reflection result also differs from the observer example above, whose unknown jump is a general unitary rather than a reflection.
 
+## Run the centered single-jump field circuit
+
+1. **Compile the count register.** Use the supplied rate, horizon, and target error to choose the [Poisson count window](science/centered_environment.md#explicit-concentration-window). Compute and normalize its weights starting at the Poisson mode. Use [conditional rotations and CNOTs](science/resources.md#compiled-count-state-preparation-without-qram) to prepare the count offset coherently with square-root weights as amplitudes. Add the known lower endpoint to obtain the absolute count.
+2. **Apply the supplied jump.** For each integer threshold above the lower endpoint through the upper endpoint, reversibly compare the count with the threshold. Apply the supplied phase-referenced controlled jump when the flag is set, then uncompute the flag. Each count branch receives as many forward jumps as its offset from the lower endpoint.
+3. **Return the encoded field.** Discard the final system and keep the count register coherent in the declared uniform temporal-mode code. The circuit preserves the field and its correlations with the untouched reference to the stated error. The [circuit costs](science/resources.md#centered-circuit-costs) charge a forward query per threshold, known gates, arithmetic, synthesis, and storage.
+
+For multiple jumps, the [general word circuit](science/resources.md#general-exact-word-code) prepares coherent counts and labels, applies the supplied jumps in chronological order, and keeps the count and word registers. The [reflection circuit](science/reflection_threshold.md#an-explicit-output-implementation-and-its-separate-costs) also uncomputes its reduction workspace. The [observer-bit circuit](science/noncommuting_observer.md#matching-upper-bound-for-the-one-bit-task) has a separate output and measurement protocol.
+
 ## Read the science
 
 Start with the [model and output contract](science/model.md), then follow [count centering](science/centered_environment.md), the [noncommuting observer](science/noncommuting_observer.md), or the [reflection threshold](science/reflection_threshold.md). The [resource account](science/resources.md) specifies preparation, storage and encoding costs. The [interpretation](science/interpretation.md) connects the results and the reduced-system benchmark.
