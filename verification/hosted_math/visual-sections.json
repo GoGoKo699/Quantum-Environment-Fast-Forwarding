@@ -1,0 +1,16 @@
+{
+  "README.md": [
+    "Run the centered single-jump field circuit"
+  ],
+  "science/resources.md": [
+    "Compiled count-state preparation without QRAM",
+    "Centered circuit costs",
+    "General exact word code"
+  ],
+  "science/reflection_threshold.md": [
+    "An explicit output implementation and its separate costs"
+  ],
+  "science/noncommuting_observer.md": [
+    "Matching upper bound for the one-bit task"
+  ]
+}
